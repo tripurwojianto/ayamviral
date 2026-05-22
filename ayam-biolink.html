@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAGOAN AYAM — Crispy. Pedas. Nagih.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #cc1f1f;
+    --red-hot: #ff2d2d;
+    --orange: #f97316;
+    --orange-crispy: #ffaa00;
+    --gold: #fbbf24;
+    --charcoal: #0f0d0b;
+    --dark: #1a1210;
+    --dark2: #251a14;
+    --brown: #3d1f0d;
+    --cream: #fff3e0;
+    --smoke: rgba(255,140,60,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ───────── NOISE OVERLAY ───────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ───────── NAVBAR ───────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: linear-gradient(to bottom, rgba(15,13,11,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo .flame {
+    font-size: 22px;
+    animation: flicker 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: scaleY(1) rotate(-2deg); filter: brightness(1); }
+    100% { transform: scaleY(1.1) rotate(2deg); filter: brightness(1.3); }
+  }
+
+  .nav-logo span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--orange-crispy);
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--cream);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ───────── HERO ───────── */
+  .hero {
+    position: relative;
+    height: 55vh;
+    min-height: 320px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    transform: scale(1.05);
+    animation: heroZoom 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(to top, rgba(15,13,11,1) 0%, rgba(15,13,11,0.5) 50%, rgba(15,13,11,0.2) 100%),
+      linear-gradient(135deg, rgba(204,31,31,0.3) 0%, transparent 60%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 180px;
+    background: radial-gradient(ellipse, rgba(255,100,0,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px 24px;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    animation: pulse-badge 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,45,45,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(255,45,45,0); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 14vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+  }
+
+  .hero-title .hot {
+    color: var(--orange-crispy);
+    text-shadow: 0 0 30px rgba(255,170,0,0.6), 0 4px 20px rgba(0,0,0,0.8);
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: rgba(255,243,224,0.75);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* ───────── SMOKE DIVIDER ───────── */
+  .smoke-divider {
+    height: 40px;
+    background: linear-gradient(to bottom, var(--charcoal), var(--dark));
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ───────── SECTION BASE ───────── */
+  section {
+    padding: 32px 20px;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 10vw, 52px);
+    letter-spacing: 1px;
+    line-height: 1;
+    color: white;
+    margin-bottom: 14px;
+  }
+
+  /* ───────── BRAND INTRO ───────── */
+  .brand-intro {
+    background: var(--dark);
+    text-align: center;
+    padding: 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-intro::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 54px;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--orange-crispy), var(--red-hot));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+  }
+
+  .brand-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 4px 0 16px;
+  }
+
+  .brand-desc {
+    font-size: 14px;
+    color: rgba(255,243,224,0.65);
+    line-height: 1.7;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  /* ───────── BENEFIT CHIPS ───────── */
+  .chips-section {
+    background: var(--charcoal);
+    padding: 24px 20px;
+  }
+
+  .chips-wrap {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: default;
+    transition: all 0.25s;
+    border: 1px solid;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .chip:nth-child(1) { animation-delay: 0.0s; }
+  .chip:nth-child(2) { animation-delay: 0.08s; }
+  .chip:nth-child(3) { animation-delay: 0.16s; }
+  .chip:nth-child(4) { animation-delay: 0.24s; }
+  .chip:nth-child(5) { animation-delay: 0.32s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chip-red { background: rgba(204,31,31,0.15); border-color: rgba(204,31,31,0.4); color: #ff7070; }
+  .chip-orange { background: rgba(249,115,22,0.15); border-color: rgba(249,115,22,0.4); color: #ffaa55; }
+  .chip-gold { background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.4); color: var(--gold); }
+  .chip-green { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.3); color: #6ee7b7; }
+  .chip-cream { background: rgba(255,243,224,0.08); border-color: rgba(255,243,224,0.2); color: var(--cream); }
+
+  .chip:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 12px currentColor;
+  }
+
+  /* ───────── CTA BUTTONS ───────── */
+  .cta-section {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 20px;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover::before { opacity: 1; }
+  .btn:hover { transform: scale(1.03) translateY(-2px); }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: white;
+    box-shadow: 0 6px 24px rgba(204,31,31,0.4), 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .btn-primary:hover { box-shadow: 0 10px 32px rgba(255,80,0,0.5); }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--orange), var(--orange-crispy));
+    color: var(--charcoal);
+    box-shadow: 0 6px 24px rgba(249,115,22,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(255,243,224,0.25);
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 16px rgba(249,115,22,0.2); }
+
+  .btn-icon { font-size: 20px; }
+
+  /* ───────── MARKETPLACE ───────── */
+  .marketplace-section {
+    background: var(--charcoal);
+    padding: 32px 20px;
+  }
+
+  .marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .mp-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,243,224,0.07);
+    border-radius: 14px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mp-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: radial-gradient(circle at 50% 0%, rgba(249,115,22,0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .mp-card:hover::after { opacity: 1; }
+  .mp-card:hover { border-color: rgba(249,115,22,0.3); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+
+  .mp-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .mp-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--cream);
+  }
+
+  .mp-tag {
+    font-size: 11px;
+    color: rgba(255,243,224,0.4);
+  }
+
+  .mp-gofood .mp-logo { background: rgba(0,174,79,0.15); }
+  .mp-grabfood .mp-logo { background: rgba(0,177,79,0.15); }
+  .mp-shopee .mp-logo { background: rgba(238,77,45,0.15); }
+  .mp-tokped .mp-logo { background: rgba(0,174,79,0.15); }
+
+  /* ───────── BEST SELLER ───────── */
+  .bestseller-section {
+    background: var(--dark);
+    padding: 32px 20px;
+  }
+
+  .product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .product-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,243,224,0.07);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+
+  .product-card:hover {
+    border-color: rgba(249,115,22,0.25);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 var(--orange), 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .product-img {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .product-info { flex: 1; }
+
+  .product-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: rgba(255,243,224,0.5);
+    margin-top: 3px;
+  }
+
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--orange-crispy);
+  }
+
+  .product-price-wrap {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .product-spicy {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 2px;
+  }
+
+  /* ───────── GALLERY ───────── */
+  .gallery-section {
+    background: var(--charcoal);
+    padding: 32px 20px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background: var(--brown);
+    cursor: pointer;
+    transition: transform 0.25s;
+  }
+
+  .gallery-item:hover { transform: scale(1.04); z-index: 2; }
+  .gallery-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .gallery-item:hover img { transform: scale(1.08); }
+
+  .gallery-emoji {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: linear-gradient(135deg, var(--brown), var(--dark2));
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 50%);
+  }
+
+  /* ───────── TESTIMONI ───────── */
+  .testimoni-section {
+    background: var(--dark);
+    padding: 32px 20px;
+  }
+
+  .testi-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .testi-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,243,224,0.07);
+    border-left: 3px solid var(--orange);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.25s;
+  }
+
+  .testi-card:hover { border-left-color: var(--red); transform: translateX(3px); }
+
+  .testi-stars { font-size: 14px; letter-spacing: 1px; margin-bottom: 8px; }
+  .testi-text {
+    font-size: 14px;
+    color: rgba(255,243,224,0.8);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .testi-author {
+    margin-top: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--orange);
+    letter-spacing: 0.5px;
+  }
+
+  /* ───────── PROMO ───────── */
+  .promo-section {
+    background: var(--charcoal);
+    padding: 32px 20px;
+  }
+
+  .promo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .promo-card {
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .promo-card:hover { transform: scale(1.03); }
+
+  .promo-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .promo-red { background: linear-gradient(135deg, #7f1d1d, #cc1f1f); }
+  .promo-orange { background: linear-gradient(135deg, #7c2d12, #ea580c); }
+  .promo-gold { background: linear-gradient(135deg, #78350f, #d97706); }
+  .promo-dark { background: linear-gradient(135deg, #1c1917, #3d2a1a); border: 1px solid rgba(249,115,22,0.3); }
+
+  .promo-icon { font-size: 24px; margin-bottom: 4px; }
+  .promo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: white;
+    line-height: 1;
+  }
+  .promo-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .promo-full {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--red), var(--orange), var(--orange-crispy));
+    padding: 20px;
+    text-align: center;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,80,0,0.3); }
+    50% { box-shadow: 0 0 20px 4px rgba(255,80,0,0.2); }
+  }
+
+  .promo-full .promo-title { font-size: 30px; }
+
+  /* ───────── LOKASI ───────── */
+  .lokasi-section {
+    background: var(--dark);
+    padding: 32px 20px;
+  }
+
+  .maps-placeholder {
+    width: 100%;
+    height: 160px;
+    background: var(--dark2);
+    border: 1px solid rgba(255,243,224,0.1);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+    font-size: 32px;
+    color: rgba(255,243,224,0.3);
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .maps-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,255,255,0.015) 10px,
+      rgba(255,255,255,0.015) 20px
+    );
+  }
+
+  .maps-placeholder:hover { border-color: var(--orange); }
+  .maps-placeholder span { font-size: 13px; color: rgba(255,243,224,0.4); }
+
+  .lokasi-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .lokasi-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: rgba(255,243,224,0.7);
+  }
+
+  .lokasi-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .lokasi-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; color: var(--orange); letter-spacing: 0.5px; display: block; }
+
+  /* ───────── CABANG MODAL ───────── */
+  .cabang-btn {
+    width: 100%;
+    background: transparent;
+    border: 2px solid rgba(255,243,224,0.2);
+    border-radius: 12px;
+    color: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    padding: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+  .cabang-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(6px);
+    z-index: 990;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-sheet {
+    background: var(--dark2);
+    border: 1px solid rgba(255,243,224,0.1);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 20px 36px;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  }
+
+  .modal-overlay.open .modal-sheet { transform: translateY(0); }
+
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .modal-sub { font-size: 13px; color: rgba(255,243,224,0.5); margin-bottom: 20px; }
+
+  .cabang-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .cabang-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,243,224,0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cabang-option:hover { border-color: rgba(249,115,22,0.4); background: rgba(249,115,22,0.05); }
+  .cabang-option.selected { border-color: var(--orange); background: rgba(249,115,22,0.1); }
+
+  .radio-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .cabang-option.selected .radio-dot {
+    border-color: var(--orange);
+    background: var(--orange);
+    box-shadow: 0 0 8px rgba(249,115,22,0.5);
+  }
+
+  .radio-dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .cabang-option.selected .radio-dot::after { opacity: 1; }
+
+  .cabang-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--cream);
+  }
+
+  .cabang-addr { font-size: 12px; color: rgba(255,243,224,0.45); }
+
+  .modal-confirm {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+  .modal-confirm:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(204,31,31,0.4); }
+
+  /* ───────── FOOTER ───────── */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(255,243,224,0.07);
+    padding: 28px 20px 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--orange-crispy), var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,243,224,0.12);
+    background: var(--dark2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+
+  .footer-hours {
+    font-size: 13px;
+    color: rgba(255,243,224,0.45);
+    margin-bottom: 14px;
+    line-height: 1.8;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,243,224,0.2);
+    letter-spacing: 1px;
+  }
+
+  /* ───────── SCROLL REVEAL ───────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ───────── FLOATING FIRE ───────── */
+  .fire-float {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    z-index: 800;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 16px rgba(204,31,31,0.5);
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    text-decoration: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ───────── HOT STRIPE ───────── */
+  .hot-stripe {
+    background: linear-gradient(90deg, var(--red), var(--orange), var(--orange-crispy), var(--orange), var(--red));
+    background-size: 300% 100%;
+    animation: stripe-move 3s linear infinite;
+    padding: 8px 0;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  @keyframes stripe-move {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  .hot-stripe-inner {
+    display: inline-flex;
+    animation: scroll-ticker 18s linear infinite;
+    gap: 40px;
+  }
+
+  @keyframes scroll-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ───────── DIVIDER ───────── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(249,115,22,0.2), transparent);
+    margin: 0 20px;
+  }
+
+  /* ───────── FOOD EMOJI PLACEHOLDERS ───────── */
+  .food-hero-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: 
+      radial-gradient(ellipse at 30% 40%, rgba(180,40,0,0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(255,100,0,0.3) 0%, transparent 50%),
+      linear-gradient(160deg, #2a0a00 0%, #0f0d0b 50%, #1a0800 100%);
+    font-size: 80px;
+    overflow: hidden;
+  }
+
+  .food-hero-bg::before {
+    content: '🍗';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.15;
+    top: -30px;
+    right: -40px;
+    transform: rotate(15deg);
+    filter: blur(2px);
+  }
+
+  .food-hero-bg::after {
+    content: '🌶️';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.12;
+    bottom: -20px;
+    left: -30px;
+    transform: rotate(-20deg);
+    filter: blur(1px);
+  }
+
+  .hero-main-emoji {
+    font-size: 110px;
+    filter: drop-shadow(0 20px 40px rgba(255,80,0,0.4));
+    animation: heroEmoji 4s ease-in-out infinite alternate;
+    position: absolute;
+    right: 15%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  @keyframes heroEmoji {
+    from { transform: translateY(-52%) scale(1) rotate(-3deg); filter: drop-shadow(0 20px 40px rgba(255,80,0,0.4)); }
+    to { transform: translateY(-48%) scale(1.05) rotate(3deg); filter: drop-shadow(0 30px 50px rgba(255,100,0,0.6)); }
+  }
+
+  /* ───────── PRODUCT IMAGE PLACEHOLDERS ───────── */
+  .prod-bg-1 { background: linear-gradient(135deg, #3d1200, #7c2d12); }
+  .prod-bg-2 { background: linear-gradient(135deg, #1c1917, #3d2a00); }
+  .prod-bg-3 { background: linear-gradient(135deg, #1a0a00, #450a0a); }
+  .prod-bg-4 { background: linear-gradient(135deg, #0f2a1a, #1c3d00); }
+  .prod-bg-5 { background: linear-gradient(135deg, #1a1200, #3d3000); }
+
+  /* ───────── SPICE METER ───────── */
+  .spice-meter {
+    display: flex;
+    gap: 2px;
+    margin-top: 3px;
+  }
+  .spice-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .spice-dot.hot { background: var(--red); box-shadow: 0 0 4px var(--red); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <span class="flame">🔥</span>
+    <span>JAGOAN AYAM</span>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOT STRIPE TICKER -->
+<div style="padding-top:52px"></div>
+<div class="hot-stripe">
+  <div class="hot-stripe-inner" id="ticker">
+    <span class="ticker-item">🔥 Crispy Juicy</span>
+    <span class="ticker-item">🌶️ Sambal Viral</span>
+    <span class="ticker-item">🧀 Cheese Melt</span>
+    <span class="ticker-item">💨 Smoky BBQ</span>
+    <span class="ticker-item">🏆 Best Seller</span>
+    <span class="ticker-item">🔥 Crispy Juicy</span>
+    <span class="ticker-item">🌶️ Sambal Viral</span>
+    <span class="ticker-item">🧀 Cheese Melt</span>
+    <span class="ticker-item">💨 Smoky BBQ</span>
+    <span class="ticker-item">🏆 Best Seller</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="food-hero-bg">
+    <span class="hero-main-emoji">🍗</span>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌶️ Pedas Level Up</div>
+    <h1 class="hero-title">
+      CRISPY<br>
+      <span class="hot">PEDAS</span><br>
+      NAGIH
+    </h1>
+    <p class="hero-sub">Ayam Geprek • Ayam Crispy • Ayam Panggang</p>
+  </div>
+</section>
+
+<!-- BRAND INTRO -->
+<div class="brand-intro reveal">
+  <div class="brand-name">JAGOAN AYAM</div>
+  <div class="brand-tagline">Crispy. Pedas. Nagih.</div>
+  <p class="brand-desc">
+    Ayam crispy pedas dengan sambal viral dan topping melimpah yang bikin nagih. 
+    Street food premium dengan cita rasa juara — digoreng segar, disajikan panas, 
+    dijamin repeat order.
+  </p>
+</div>
+
+<!-- BENEFIT CHIPS -->
+<div class="chips-section">
+  <div class="chips-wrap">
+    <span class="chip chip-red">🍗 Crispy Juicy</span>
+    <span class="chip chip-orange">🌶️ Sambal Viral</span>
+    <span class="chip chip-green">✅ Fresh Chicken</span>
+    <span class="chip chip-gold">🧀 Extra Cheese</span>
+    <span class="chip chip-cream">🏆 Best Seller</span>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- CTA BUTTONS -->
+<div class="cta-section reveal">
+  <a href="https://wa.me/620123456789?text=Saya%20mau%20pesan%20ayam" class="btn btn-primary">
+    <span class="btn-icon">🛒</span> PESAN SEKARANG
+  </a>
+  <a href="https://wa.me/c/620123456789" class="btn btn-secondary">
+    <span class="btn-icon">📋</span> LIHAT MENU
+  </a>
+  <a href="#bestseller" class="btn btn-outline">
+    <span class="btn-icon">🏆</span> BEST SELLER
+  </a>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- MARKETPLACE -->
+<section class="marketplace-section reveal">
+  <div class="section-label">📦 Pesan Via</div>
+  <div class="section-title">ORDER<br>DIMANA AJA</div>
+  <div class="marketplace-grid">
+    <a href="#" class="mp-card mp-gofood">
+      <div class="mp-logo">🟢</div>
+      <div class="mp-name">GoFood</div>
+      <div class="mp-tag">Gratis Ongkir</div>
+    </a>
+    <a href="#" class="mp-card mp-grabfood">
+      <div class="mp-logo">🟩</div>
+      <div class="mp-name">GrabFood</div>
+      <div class="mp-tag">Diskon s/d 50%</div>
+    </a>
+    <a href="#" class="mp-card mp-shopee">
+      <div class="mp-logo">🧡</div>
+      <div class="mp-name">ShopeeFood</div>
+      <div class="mp-tag">Promo Harian</div>
+    </a>
+    <a href="#" class="mp-card mp-tokped">
+      <div class="mp-logo">💚</div>
+      <div class="mp-name">Tokopedia</div>
+      <div class="mp-tag">Cashback 20%</div>
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- BEST SELLER -->
+<section class="bestseller-section reveal" id="bestseller">
+  <div class="section-label">🔥 Wajib Coba</div>
+  <div class="section-title">MENU<br>TERLARIS</div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img prod-bg-1" style="font-size:36px; display:flex; align-items:center; justify-content:center;">🍗</div>
+      <div class="product-info">
+        <span class="product-badge">🔥 Best Seller</span>
+        <div class="product-name">Ayam Geprek<br>Level Pedas</div>
+        <div class="product-desc">Sambal bawang + rawit hijau</div>
+        <div class="spice-meter">
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div>
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div><div class="spice-dot hot"></div>
+        </div>
+      </div>
+      <div class="product-price-wrap">
+        <div class="product-price">25K</div>
+        <div class="product-spicy">🌶️🌶️🌶️🌶️🌶️</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img prod-bg-2" style="font-size:36px; display:flex; align-items:center; justify-content:center;">🧀</div>
+      <div class="product-info">
+        <span class="product-badge">⭐ Viral</span>
+        <div class="product-name">Ayam Crispy<br>Keju</div>
+        <div class="product-desc">Cheese sauce meleleh</div>
+        <div class="spice-meter">
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div>
+          <div class="spice-dot hot"></div><div class="spice-dot"></div><div class="spice-dot"></div>
+        </div>
+      </div>
+      <div class="product-price-wrap">
+        <div class="product-price">28K</div>
+        <div class="product-spicy">🌶️🌶️🌶️</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img prod-bg-3" style="font-size:36px; display:flex; align-items:center; justify-content:center;">🔥</div>
+      <div class="product-info">
+        <span class="product-badge">💨 Smoky</span>
+        <div class="product-name">Ayam Panggang<br>BBQ</div>
+        <div class="product-desc">Smoky marinade + BBQ glaze</div>
+        <div class="spice-meter">
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div>
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div><div class="spice-dot"></div>
+        </div>
+      </div>
+      <div class="product-price-wrap">
+        <div class="product-price">32K</div>
+        <div class="product-spicy">🌶️🌶️🌶️🌶️</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img prod-bg-4" style="font-size:36px; display:flex; align-items:center; justify-content:center;">🌿</div>
+      <div class="product-info">
+        <span class="product-badge">🌿 Segar</span>
+        <div class="product-name">Ayam Sambal<br>Matah</div>
+        <div class="product-desc">Sereh + bawang merah segar</div>
+        <div class="spice-meter">
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div>
+          <div class="spice-dot hot"></div><div class="spice-dot"></div><div class="spice-dot"></div>
+        </div>
+      </div>
+      <div class="product-price-wrap">
+        <div class="product-price">27K</div>
+        <div class="product-spicy">🌶️🌶️🌶️</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img prod-bg-5" style="font-size:36px; display:flex; align-items:center; justify-content:center;">🍚</div>
+      <div class="product-info">
+        <span class="product-badge">🍱 Paket Hemat</span>
+        <div class="product-name">Chicken<br>Rice Bowl</div>
+        <div class="product-desc">Nasi + ayam + sambal + telur</div>
+        <div class="spice-meter">
+          <div class="spice-dot hot"></div><div class="spice-dot hot"></div>
+          <div class="spice-dot"></div><div class="spice-dot"></div><div class="spice-dot"></div>
+        </div>
+      </div>
+      <div class="product-price-wrap">
+        <div class="product-price">22K</div>
+        <div class="product-spicy">🌶️🌶️</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GALLERY -->
+<section class="gallery-section reveal">
+  <div class="section-label">📸 Gallery</div>
+  <div class="section-title">FOOD PORN<br>ALERT 🔥</div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-emoji" style="background:linear-gradient(135deg,#450a0a,#7f1d1d);">🍗</div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-emoji" style="background:linear-gradient(135deg,#3d1200,#78350f);">🌶️</div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-emoji" style="background:linear-gradient(135deg,#1c1917,#44403c);">💨</div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-emoji" style="background:linear-gradient(135deg,#1c1400,#78350f);">🧀</div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-emoji" style="background:linear-gradient(135deg,#0f2a1a,#14532d);">🌿</div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-emoji" style="background:linear-gradient(135deg,#1a0800,#431407);">🔥</div>
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONI -->
+<section class="testimoni-section reveal">
+  <div class="section-label">💬 Kata Mereka</div>
+  <div class="section-title">PELANGGAN<br>SETIA</div>
+  <div class="testi-grid">
+
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <div class="testi-text">"Crispy banget dari luar, juicy di dalam. Sambalnya bikin nagih dan nambah terus! Udah langganan tiap minggu. 🔥"</div>
+      <div class="testi-author">— Raisa D. • Bogor</div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <div class="testi-text">"Ayam panggangnya smoky banget, dagingnya juicy ga kering. Sambal matahnya segar abis. Wajib cobain!"</div>
+      <div class="testi-author">— Budi S. • Bekasi</div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <div class="testi-text">"Rice Bowl-nya worth banget harganya, porsi gede + sambal melimpah. Cheese pull-nya nyata banget btw 🧀"</div>
+      <div class="testi-author">— Meli K. • Karawang</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROMO -->
+<section class="promo-section reveal">
+  <div class="section-label">🎯 Limited Offer</div>
+  <div class="section-title">PROMO<br>SEKARANG</div>
+  <div class="promo-grid">
+    <div class="promo-card promo-full">
+      <div class="promo-icon">🌶️</div>
+      <div class="promo-title">LEVEL PEDAS<br>CHALLENGE</div>
+      <div class="promo-desc">Taklukkan level 10 — FREE chicken!</div>
+    </div>
+    <div class="promo-card promo-red">
+      <div class="promo-icon">2️⃣</div>
+      <div class="promo-title">BUY 1<br>GET 1</div>
+      <div class="promo-desc">Setiap hari jam 11–12</div>
+    </div>
+    <div class="promo-card promo-orange">
+      <div class="promo-icon">📦</div>
+      <div class="promo-title">PAKET<br>HEMAT</div>
+      <div class="promo-desc">Ayam + Nasi + Es Teh</div>
+    </div>
+    <div class="promo-card promo-gold">
+      <div class="promo-icon">🌶️</div>
+      <div class="promo-title">GRATIS<br>SAMBAL</div>
+      <div class="promo-desc">Ekstra sambal tanpa batas</div>
+    </div>
+    <div class="promo-card promo-dark">
+      <div class="promo-icon">🛵</div>
+      <div class="promo-title">FREE<br>DELIVERY</div>
+      <div class="promo-desc">Min. order Rp 50K radius 3km</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LOKASI -->
+<section class="lokasi-section reveal">
+  <div class="section-label">📍 Temukan Kami</div>
+  <div class="section-title">LOKASI<br>KAMI</div>
+
+  <div class="maps-placeholder" onclick="window.open('https://maps.google.com','_blank')">
+    <span>🗺️</span>
+    <span>Tap untuk Buka Maps</span>
+  </div>
+
+  <div class="lokasi-info">
+    <div class="lokasi-row">
+      <span class="lokasi-icon">📍</span>
+      <div>
+        <span class="lokasi-label">Alamat Utama</span>
+        Jl. Raya Bogor No. 123, Bogor Tengah
+      </div>
+    </div>
+    <div class="lokasi-row">
+      <span class="lokasi-icon">🕐</span>
+      <div>
+        <span class="lokasi-label">Jam Buka</span>
+        Senin – Minggu: 10.00 – 22.00 WIB
+      </div>
+    </div>
+    <div class="lokasi-row">
+      <span class="lokasi-icon">📞</span>
+      <div>
+        <span class="lokasi-label">Kontak</span>
+        +62 812-3456-7890
+      </div>
+    </div>
+  </div>
+
+  <a href="https://maps.google.com" target="_blank" class="btn btn-primary" style="max-width:100%">
+    <span>🗺️</span> BUKA DI GOOGLE MAPS
+  </a>
+
+  <div style="height:12px"></div>
+  <button class="cabang-btn" onclick="openCabang()">
+    🏪 LIHAT SEMUA CABANG
+  </button>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FOOTER -->
+<footer class="reveal">
+  <div class="footer-logo">JAGOAN AYAM</div>
+  <div class="footer-socials">
+    <a href="#" class="social-btn">📸</a>
+    <a href="#" class="social-btn">🎵</a>
+    <a href="https://wa.me/620123456789" class="social-btn">💬</a>
+  </div>
+  <div class="footer-hours">
+    ⏰ Senin – Minggu: 10.00 – 22.00 WIB<br>
+    🛵 Delivery setiap hari • Dine-in tersedia
+  </div>
+  <div class="footer-copy">© 2025 JAGOAN AYAM • All Rights Reserved</div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="https://wa.me/620123456789?text=Saya%20mau%20pesan%20ayam" class="fire-float" title="Pesan Sekarang">🛒</a>
+
+<!-- CABANG MODAL -->
+<div class="modal-overlay" id="cabangModal" onclick="closeCabangOutside(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">PILIH CABANG 🏪</div>
+    <div class="modal-sub">Pilih lokasi cabang terdekat kamu</div>
+
+    <div class="cabang-list" id="cabangList">
+      <div class="cabang-option" onclick="selectCabang(this, 'https://maps.google.com/?q=Bogor')" data-url="https://maps.google.com/?q=Bogor">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="cabang-name">📍 Bogor</div>
+          <div class="cabang-addr">Jl. Raya Bogor No. 123, Bogor Tengah</div>
+        </div>
+      </div>
+      <div class="cabang-option" onclick="selectCabang(this, 'https://maps.google.com/?q=Sukabumi')" data-url="https://maps.google.com/?q=Sukabumi">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="cabang-name">📍 Sukabumi</div>
+          <div class="cabang-addr">Jl. Ahmad Yani No. 45, Sukabumi Kota</div>
+        </div>
+      </div>
+      <div class="cabang-option" onclick="selectCabang(this, 'https://maps.google.com/?q=Bekasi')" data-url="https://maps.google.com/?q=Bekasi">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="cabang-name">📍 Bekasi</div>
+          <div class="cabang-addr">Jl. Siliwangi No. 77, Bekasi Barat</div>
+        </div>
+      </div>
+      <div class="cabang-option" onclick="selectCabang(this, 'https://maps.google.com/?q=Karawang')" data-url="https://maps.google.com/?q=Karawang">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="cabang-name">📍 Karawang</div>
+          <div class="cabang-addr">Jl. Tuparev No. 12, Karawang Kota</div>
+        </div>
+      </div>
+      <div class="cabang-option" onclick="selectCabang(this, 'https://maps.google.com/?q=Purwakarta')" data-url="https://maps.google.com/?q=Purwakarta">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="cabang-name">📍 Purwakarta</div>
+          <div class="cabang-addr">Jl. Veteran No. 8, Purwakarta Kota</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="modal-confirm" onclick="goToCabang()">
+      🗺️ LIHAT DI MAPS
+    </button>
+  </div>
+</div>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── CABANG MODAL ──
+  let selectedUrl = '';
+
+  function openCabang() {
+    document.getElementById('cabangModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCabang() {
+    document.getElementById('cabangModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeCabangOutside(e) {
+    if (e.target === document.getElementById('cabangModal')) closeCabang();
+  }
+
+  function selectCabang(el, url) {
+    document.querySelectorAll('.cabang-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedUrl = url;
+  }
+
+  function goToCabang() {
+    if (!selectedUrl) {
+      alert('Pilih cabang dulu ya! 😊');
+      return;
+    }
+    window.open(selectedUrl, '_blank');
+    closeCabang();
+  }
+
+  // ── HAMBURGER MENU (placeholder) ──
+  function toggleMenu() {
+    // mobile menu toggle placeholder
+    const hm = document.querySelector('.hamburger');
+    hm.style.opacity = hm.style.opacity === '0.5' ? '1' : '0.5';
+  }
+
+  // ── TICKER DUPLICATE ──
+  // already handled via CSS animation
+</script>
+</body>
+</html>
